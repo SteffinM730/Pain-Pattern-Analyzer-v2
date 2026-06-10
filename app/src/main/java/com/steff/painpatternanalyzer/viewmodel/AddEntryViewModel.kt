@@ -6,6 +6,7 @@ import com.steff.painpatternanalyzer.data.repository.PainRepository
 import com.steff.painpatternanalyzer.model.PainEntry
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class AddEntryState(
@@ -14,7 +15,8 @@ data class AddEntryState(
     val painType: String = "Dull",
     val stressLevel: Int = 5,
     val sleepHours: Float = 7f,
-    val notes: String = ""
+    val notes: String = "",
+    val photoUri: String? = null
 )
 
 class AddEntryViewModel(private val repository: PainRepository) : ViewModel() {
@@ -28,6 +30,7 @@ class AddEntryViewModel(private val repository: PainRepository) : ViewModel() {
     fun updateStressLevel(value: Int) { _state.value = _state.value.copy(stressLevel = value) }
     fun updateSleepHours(value: Float) { _state.value = _state.value.copy(sleepHours = value) }
     fun updateNotes(value: String) { _state.value = _state.value.copy(notes = value) }
+    fun updatePhotoUri(uri: String?) { _state.update { it.copy(photoUri = uri) } }
 
     fun saveEntry() {
         val s = _state.value
@@ -40,7 +43,8 @@ class AddEntryViewModel(private val repository: PainRepository) : ViewModel() {
                     stressLevel = s.stressLevel,
                     sleepHours = s.sleepHours,
                     notes = s.notes,
-                    timestamp = System.currentTimeMillis()
+                    timestamp = System.currentTimeMillis(),
+                    photoUri = s.photoUri
                 )
             )
             _state.value = AddEntryState() // reset form after save

@@ -14,5 +14,6 @@ data class PainEntry(
     val stressLevel: Int,         // 1–10
     val sleepHours: Float,        // e.g. 6.5
     val notes: String,            // free text, can be empty
-    val timestamp: Long           // System.currentTimeMillis()
+    val timestamp: Long,          // System.currentTimeMillis()
+    val photoUri: String? = null
 )
